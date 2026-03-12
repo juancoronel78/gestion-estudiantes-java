@@ -1,37 +1,26 @@
 /**
- * Clase: Estudiante
- * Descripción: Representa a un estudiante con sus atributos y comportamientos básicos.
- * Actividad Formativa 2 — Programación Orientada a Objetos
- *
- * Atributos:
- *   - id        : Identificador único del estudiante
- *   - nombre    : Nombre del estudiante
- *   - apellido  : Apellido del estudiante
- *   - promedio  : Promedio académico (escala 0.0 - 10.0)
- *   - carrera   : Carrera que cursa el estudiante
+ * Clase Base: Estudiante
+ * Descripción: Define los atributos y métodos comunes a todos los tipos de estudiante.
+ *              Los atributos se cambian a 'protected' para que las subclases
+ *              puedan acceder a ellos directamente mediante herencia.
+ * Actividad Formativa 3 — Herencia
  */
 public class Estudiante {
 
-    // ── Atributos privados (encapsulamiento) ──
-    private int    id;
-    private String nombre;
-    private String apellido;
-    private double promedio;
-    private String carrera;
+    // ── Atributos protected (accesibles por las subclases) ──
+    protected int    id;
+    protected String nombre;
+    protected String apellido;
+    protected double promedio;
+    protected String carrera;
 
     // ────────────────────────────────────────
     //  CONSTRUCTOR
     // ────────────────────────────────────────
 
     /**
-     * Constructor parametrizado.
-     * Inicializa todos los atributos del estudiante al momento de crear el objeto.
-     *
-     * @param id        Identificador único
-     * @param nombre    Nombre del estudiante
-     * @param apellido  Apellido del estudiante
-     * @param promedio  Promedio académico
-     * @param carrera   Carrera que cursa
+     * Constructor parametrizado de la clase base.
+     * Es llamado desde las subclases usando super().
      */
     public Estudiante(int id, String nombre, String apellido,
                       double promedio, String carrera) {
@@ -42,55 +31,30 @@ public class Estudiante {
         this.carrera  = carrera;
     }
 
-    // ────────────────────────────────────────
-    //  GETTERS — acceso controlado a atributos
-    // ────────────────────────────────────────
-
-    /** @return Identificador del estudiante */
+    // ── Getters ──
     public int    getId()       { return id; }
-
-    /** @return Nombre del estudiante */
     public String getNombre()   { return nombre; }
-
-    /** @return Apellido del estudiante */
     public String getApellido() { return apellido; }
-
-    /** @return Promedio académico */
     public double getPromedio() { return promedio; }
-
-    /** @return Carrera del estudiante */
     public String getCarrera()  { return carrera; }
 
-    // ────────────────────────────────────────
-    //  SETTERS — modificación controlada
-    // ────────────────────────────────────────
-
-    /** @param promedio Nuevo promedio académico */
+    // ── Setters ──
     public void setPromedio(double promedio) { this.promedio = promedio; }
-
-    /** @param carrera Nueva carrera */
     public void setCarrera(String carrera)   { this.carrera  = carrera; }
 
-    // ────────────────────────────────────────
-    //  MÉTODOS DE COMPORTAMIENTO
-    // ────────────────────────────────────────
-
     /**
-     * Determina si el estudiante está aprobado.
-     * Se considera aprobado si su promedio es mayor o igual a 6.0.
-     *
-     * @return true si está aprobado, false en caso contrario
+     * Determina si el estudiante está aprobado (promedio >= 6.0).
      */
     public boolean estaAprobado() {
         return this.promedio >= 6.0;
     }
 
     /**
-     * Muestra en consola la información completa del estudiante.
-     * Incluye ID, nombre, carrera, promedio y estado académico.
+     * Método mostrarInfo() — puede ser sobrescrito por las subclases con @Override.
      */
     public void mostrarInfo() {
         System.out.println("================================");
+        System.out.println("[Estudiante Base]");
         System.out.println("ID      : " + id);
         System.out.println("Nombre  : " + nombre + " " + apellido);
         System.out.println("Carrera : " + carrera);
